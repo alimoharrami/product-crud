@@ -1,0 +1,40 @@
+@page "/products/table"
+
+@using ProductPR.Client.Models
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var product in Products)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Price</td>
+                <td>
+                    <button class="btn btn-danger" @onclick="() => OnDelete.InvokeAsync(product.Id)">Delete</button>
+                    <button class="btn btn-warning" @onclick="() => OnUpdate.InvokeAsync(product.Id)">Update</button>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter]
+    public List<Product> Products {get; set;} = new();
+
+    [Parameter]
+    public EventCallback<int> OnDelete {get; set;}
+
+    [Parameter]
+    public EventCallback<int> OnUpdate {get; set;}
+}

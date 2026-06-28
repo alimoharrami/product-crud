@@ -1,0 +1,47 @@
+@page "/product/edit/{id:int}"
+@using ProductPR.Client.Models
+@using ProductPR.Client.Services
+@inject ProductService productService
+@inject NavigationManager navigationManager
+
+<h3>Edit product page</h3>
+
+<EditForm Model="product" OnValidSubmit="UpdateProduct">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    
+    <div class="mb-2">
+        <label>Name</label>
+            <InputText class="form-control" @bind-Value="product.Name" />
+    </div>
+    <div class="mb-2">
+        <label>Price</label>
+        <InputNumber class="form-control" @bind-Value="product.Price" />
+    </div>
+
+    <button class-"btn btn-success">Save</button>
+</EditForm>  
+
+@code {
+    [Parameter]
+    public int id {get; set;}
+
+    public Product product = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProduct();
+    }
+
+    private async Task LoadProduct()
+    {
+           product = await productService.GetById(id);
+    }
+
+    public async Task UpdateProduct()
+    {
+        await productService.UpdateProduct(id, product);
+        navigationManager.NavigateTo("/product");
+    }
+}

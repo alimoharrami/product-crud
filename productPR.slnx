@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProductPR.Api/ProductPR.Api.csproj" />
+  <Project Path="ProductPR.Client/ProductPR.Client.csproj" />
+</Solution>

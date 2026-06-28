@@ -1,0 +1,37 @@
+@page "/product/create"
+
+@namespace ProductPR.Client.Pages.Products
+@using ProductPR.Client.Models;
+@using ProductPR.Client.Services;
+@inject NavigationManager NavigationManager;
+@inject ProductService productService;
+
+<h3>Create Product</h3>
+
+<EditForm Model="product" OnValidSubmit="HandleSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    
+    <div class="mb-2">
+        <label>Name</label>
+            <InputText class="form-control" @bind-Value="product.Name" />
+    </div>
+    <div class="mb-2">
+        <label>Price</label>
+        <InputNumber class="form-control" @bind-Value="product.Price" />
+    </div>
+
+    <button class-"btn btn-success">Save</button>
+</EditForm>  
+
+@code {
+    public CreateProduct product = new ();
+
+    private async Task HandleSubmit()
+    {
+        await productService.CreateProduct(product);
+
+        NavigationManager.NavigateTo("/products");
+    }
+}

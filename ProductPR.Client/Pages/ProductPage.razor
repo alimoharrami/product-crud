@@ -1,0 +1,40 @@
+@page "/product"
+@using ProductPR.Client.Models
+@using ProductPR.Client.Pages.Products
+@using ProductPR.Client.Services
+
+@inject ProductService ProductService
+@inject NavigationManager NavigationManager
+
+<h3>Products Table</h3>
+
+<NavLink href="/product/create" class="btn btn-success">
+    createProduct
+</NavLink>
+
+<ProductTable Products="products" OnDelete="HandleDelete" OnUpdate="HandleEdit" />
+
+
+
+@code {
+    private List<Product> products = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProducts();
+    }
+
+    private async Task LoadProducts()
+    {
+        products = await ProductService.getProducts();
+    }
+
+    private async Task HandleDelete(int id)
+    {
+        await ProductService.DeleteProduct(id);
+    }
+    private void  HandleEdit(int id)
+    {
+        NavigationManager.NavigateTo($"/product/edit/{id}");
+    }
+}
